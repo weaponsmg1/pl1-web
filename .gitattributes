@@ -1,0 +1,3 @@
+resources/** -text
+assets/** -text
+wasm-dist/** -text

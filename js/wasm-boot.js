@@ -874,6 +874,11 @@ async function launchGame() {
         const clean = new Uint8Array(text.length);
         for (let i = 0; i < text.length; i++) clean[i] = text.charCodeAt(i) & 0xff;
         bytes = clean;
+      } else if (lower.endsWith(".lgk")) {
+        const text = new TextDecoder("latin1").decode(bytes).replace(/\r\n/g, "\n").replace(/\r/g, "\n").replace(/\n/g, "\r\n");
+        const crlf = new Uint8Array(text.length);
+        for (let i = 0; i < text.length; i++) crlf[i] = text.charCodeAt(i) & 0xff;
+        bytes = crlf;
       }
       FS.writeFile(fullPath, bytes);
       if (lower === "postal.ini") postalIniBytes = bytes;
