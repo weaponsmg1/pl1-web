@@ -804,7 +804,7 @@ async function loadEngineScript() {
   }
   await new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = "wasm-dist/postal.js?v=12";
+    script.src = "wasm-dist/postal.js?v=13";
     script.async = true;
     script.onload = () => resolve();
     script.onerror = () => reject(new Error("Failed to load wasm-dist/postal.js"));
@@ -834,7 +834,7 @@ async function launchGame() {
 
     const mod = await createModule({
       canvas,
-      locateFile: (path) => "wasm-dist/" + path + "?v=12",
+      locateFile: (path) => "wasm-dist/" + path + "?v=13",
       print: (txt) => console.log("[POSTAL]", txt),
       printErr: (txt) => console.warn("[POSTAL]", txt)
     });
@@ -979,7 +979,7 @@ canvas.addEventListener("mousedown", () => {
 });
 
 // ---------- Keyboard & Touch Helpers ----------
-const preventKeys = new Set(["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "F1", "F9", "Tab", "AltLeft", "AltRight"]);
+const preventKeys = new Set(["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "F1", "Tab", "AltLeft", "AltRight"]);
 window.addEventListener("keydown", (e) => {
   if (!gameRunning) return;
   if (preventKeys.has(e.code)) e.preventDefault();

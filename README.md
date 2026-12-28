@@ -39,7 +39,7 @@ Desktop:
 - `X` — Execute wounded
 - `Q` — Suicide
 - `1`–`0` — Weapons
-- `F1` / `F9` — Next Level (when hostiles quota is met)
+- `F1` — Next Level (when hostiles quota is met)
 - `Esc` — Menu
 
 Mobile / Touch:
