@@ -687,26 +687,77 @@ async function downloadAllAssets(source) {
   await Promise.all(runners);
   await flushBatch();
 
-  // Download and reassemble any chunked large files (e.g. >50MB SAK packs)
+  // Download and reassemble any chunked large files in parallel with live byte progress
   for (const [targetRel, partList] of chunkEntries) {
-    const parts = [];
-    let mergedLen = 0;
-    for (let i = 0; i < partList.length; i++) {
-      const partRel = partList[i];
-      setStatus(`Downloading ${targetRel} (part ${i + 1}/${partList.length})...`);
+    let chunkDownloaded = 0;
+    let chunkTotal = 0;
+    const partTotals = new Array(partList.length).fill(0);
+    const partLoaded = new Array(partList.length).fill(0);
+
+    const updateChunkStatus = () => {
+      const totalStr = chunkTotal > 0 ? " / " + formatMB(chunkTotal) : "";
+      setStatus(`Downloading ${targetRel}: ${formatMB(chunkDownloaded)}${totalStr}`);
+      if (chunkTotal > 0) {
+        const baseRatio = completed / total;
+        const stepRatio = (1 / total) * (chunkDownloaded / chunkTotal);
+        setProgress(Math.min(0.99, baseRatio + stepRatio));
+      }
+    };
+
+    updateChunkStatus();
+    const parts = await Promise.all(partList.map(async (partRel, i) => {
       const url = source.baseUrl + partRel.split("/").map(encodeURIComponent).join("/");
       const resp = await fetch(url);
       if (!resp.ok) throw new Error("Failed to fetch " + partRel + " (" + resp.status + ")");
-      const buf = new Uint8Array(await resp.arrayBuffer());
-      parts.push(buf);
-      mergedLen += buf.byteLength;
-      downloadedBytes += buf.byteLength;
-    }
+      const cl = Number(resp.headers.get("content-length") || 0);
+      if (cl > 0) {
+        partTotals[i] = cl;
+        chunkTotal = partTotals.reduce((a, b) => a + b, 0);
+      }
+      if (!resp.body || !resp.body.getReader) {
+        const buf = new Uint8Array(await resp.arrayBuffer());
+        partLoaded[i] = buf.byteLength;
+        chunkDownloaded = partLoaded.reduce((a, b) => a + b, 0);
+        updateChunkStatus();
+        return buf;
+      }
+      const reader = resp.body.getReader();
+      const chunksArr = [];
+      let received = 0;
+      let lastUi = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunksArr.push(value);
+        received += value.byteLength;
+        partLoaded[i] = received;
+        chunkDownloaded = partLoaded.reduce((a, b) => a + b, 0);
+        const now = performance.now();
+        if (now - lastUi > 120) {
+          lastUi = now;
+          updateChunkStatus();
+        }
+      }
+      updateChunkStatus();
+      const out = new Uint8Array(received);
+      let off = 0;
+      for (const c of chunksArr) {
+        out.set(c, off);
+        off += c.byteLength;
+      }
+      return out;
+    }));
+
+    setStatus(`Saving ${targetRel} to browser cache...`);
+    let mergedLen = 0;
+    for (const p of parts) mergedLen += p.byteLength;
+    downloadedBytes += mergedLen;
     const merged = new Uint8Array(mergedLen);
     let offset = 0;
-    for (const p of parts) {
-      merged.set(p, offset);
-      offset += p.byteLength;
+    for (let i = 0; i < parts.length; i++) {
+      merged.set(parts[i], offset);
+      offset += parts[i].byteLength;
+      parts[i] = null;
     }
     await writeCacheBatch([[targetRel, merged]]);
     completed++;
