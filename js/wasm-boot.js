@@ -11,6 +11,7 @@ const dockToggleBtn = document.getElementById("dock-toggle");
 const sideDock = document.getElementById("side-dock");
 const optFps = document.getElementById("opt-fps");
 const optFs = document.getElementById("opt-fs");
+const optTouchRow = document.getElementById("opt-touch-row");
 const optTouch = document.getElementById("opt-touch");
 const optVol = document.getElementById("opt-vol");
 const optVolVal = document.getElementById("opt-vol-val");
@@ -291,8 +292,12 @@ function syncAudioState() {
   if (hudSoundIconOff) hudSoundIconOff.hidden = !isMuted;
 }
 
+function isTouchEnabled() {
+  return isTouchDevice && Boolean(settings.touchControls);
+}
+
 function syncTouchHudVisibility() {
-  const enabled = Boolean(settings.touchControls);
+  const enabled = isTouchEnabled();
   document.body.classList.toggle("touch-mode", enabled);
   if (touchHud) touchHud.hidden = !(gameRunning && enabled);
   if (touchMenuPad) touchMenuPad.hidden = !inGameMenu;
@@ -308,8 +313,9 @@ window.__onPostalMenuMode = (isMenu) => {
 function syncSettingsUi() {
   optFps.checked = settings.showFps;
   optFs.checked = settings.autoFullscreen;
+  if (optTouchRow) optTouchRow.hidden = !isTouchDevice;
   if (optTouch) optTouch.checked = settings.touchControls;
-  if (optBtnSizeRow) optBtnSizeRow.hidden = !settings.touchControls;
+  if (optBtnSizeRow) optBtnSizeRow.hidden = !isTouchEnabled();
   if (optBtnSize && optBtnSizeVal) {
     optBtnSize.value = String(settings.buttonScale);
     optBtnSizeVal.textContent = Math.round(settings.buttonScale * 100) + "%";
@@ -899,7 +905,7 @@ canvas.addEventListener("contextmenu", (e) => {
 });
 
 canvas.addEventListener("mousedown", () => {
-  if (!gameRunning || settings.touchControls) return;
+  if (!gameRunning || isTouchEnabled()) return;
   canvas.focus({ preventScroll: true });
   if (document.pointerLockElement !== canvas && canvas.requestPointerLock) {
     try {
