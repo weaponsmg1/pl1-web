@@ -1,0 +1,5 @@
+build-wasm/
+src/
+local-game.json
+.DS_Store
+Thumbs.db

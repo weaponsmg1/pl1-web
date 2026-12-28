@@ -1,0 +1,218 @@
+[
+  {
+    "id": 0,
+    "code": "KILL_FIRST_VICTIM",
+    "title": "And so it begins...",
+    "desc": "Make your first kill.",
+    "icon": "assets/achievements/00_kill_first_victim_on.jpg",
+    "iconLocked": "assets/achievements/00_kill_first_victim_off.jpg"
+  },
+  {
+    "id": 1,
+    "code": "START_SECOND_LEVEL",
+    "title": "Oh, you press F1!",
+    "desc": "Start the second level.",
+    "icon": "assets/achievements/01_start_second_level_on.jpg",
+    "iconLocked": "assets/achievements/01_start_second_level_off.jpg"
+  },
+  {
+    "id": 2,
+    "code": "DUCK_UNDER_ROCKET",
+    "title": "Dirty knees",
+    "desc": "Duck under a rocket.",
+    "icon": "assets/achievements/02_duck_under_rocket_on.jpg",
+    "iconLocked": "assets/achievements/02_duck_under_rocket_off.jpg"
+  },
+  {
+    "id": 3,
+    "code": "RUN_5_MINUTES",
+    "title": "Forrest Gump",
+    "desc": "Run for 5 minutes.",
+    "icon": "assets/achievements/03_run_5_minutes_on.jpg",
+    "iconLocked": "assets/achievements/03_run_5_minutes_off.jpg"
+  },
+  {
+    "id": 4,
+    "code": "PERFORM_FIRST_EXECUTION",
+    "title": "How Kevorkian!",
+    "desc": "Perform your first execution.",
+    "icon": "assets/achievements/04_perform_first_execution_on.jpg",
+    "iconLocked": "assets/achievements/04_perform_first_execution_off.jpg"
+  },
+  {
+    "id": 5,
+    "code": "KILL_100",
+    "title": "Patrick Bateman",
+    "desc": "Make 100 kills.",
+    "icon": "assets/achievements/05_kill_100_on.jpg",
+    "iconLocked": "assets/achievements/05_kill_100_off.jpg"
+  },
+  {
+    "id": 6,
+    "code": "KILL_1000",
+    "title": "Dexter",
+    "desc": "Make 1000 kills.",
+    "icon": "assets/achievements/06_kill_1000_on.jpg",
+    "iconLocked": "assets/achievements/06_kill_1000_off.jpg"
+  },
+  {
+    "id": 7,
+    "code": "KILL_10000",
+    "title": "Mickey and Mallory",
+    "desc": "Make 10000 kills.",
+    "icon": "assets/achievements/07_kill_10000_on.jpg",
+    "iconLocked": "assets/achievements/07_kill_10000_off.jpg"
+  },
+  {
+    "id": 8,
+    "code": "COMPLETE_LEVEL_10",
+    "title": "Half-mast hard-on",
+    "desc": "Complete level 10.",
+    "icon": "assets/achievements/08_complete_level_10_on.jpg",
+    "iconLocked": "assets/achievements/08_complete_level_10_off.jpg"
+  },
+  {
+    "id": 9,
+    "code": "COMPLETE_GAME",
+    "title": "Get a girlfriend",
+    "desc": "Complete the game.",
+    "icon": "assets/achievements/09_complete_game_on.jpg",
+    "iconLocked": "assets/achievements/09_complete_game_off.jpg"
+  },
+  {
+    "id": 10,
+    "code": "FIRE_1000000_BULLETS",
+    "title": "Bulletstorm",
+    "desc": "Fire 1,000,000 bullets.",
+    "icon": "assets/achievements/10_fire_1000000_bullets_on.jpg",
+    "iconLocked": "assets/achievements/10_fire_1000000_bullets_off.jpg"
+  },
+  {
+    "id": 11,
+    "code": "HIT_100000_TARGETS",
+    "title": "Peter North would be proud",
+    "desc": "Hit 100,000 targets.",
+    "icon": "assets/achievements/11_hit_100000_targets_on.jpg",
+    "iconLocked": "assets/achievements/11_hit_100000_targets_off.jpg"
+  },
+  {
+    "id": 12,
+    "code": "TAKE_10000_HITS",
+    "title": "Holes is holes",
+    "desc": "Take 10,000 hits.",
+    "icon": "assets/achievements/12_take_10000_hits_on.jpg",
+    "iconLocked": "assets/achievements/12_take_10000_hits_off.jpg"
+  },
+  {
+    "id": 13,
+    "code": "KILL_EVERYTHING",
+    "title": "Z for Zachariah",
+    "desc": "Complete the game having killed everything.",
+    "icon": "assets/achievements/13_kill_everything_on.jpg",
+    "iconLocked": "assets/achievements/13_kill_everything_off.jpg"
+  },
+  {
+    "id": 14,
+    "code": "KILL_ONLY_HOSTILES",
+    "title": "Boondock Saint",
+    "desc": "Complete the game without letting any non-hostile NPCs die",
+    "icon": "assets/achievements/14_kill_only_hostiles_on.jpg",
+    "iconLocked": "assets/achievements/14_kill_only_hostiles_off.jpg"
+  },
+  {
+    "id": 15,
+    "code": "USE_ONLY_M16",
+    "title": "I swear, the AR is for hunting!",
+    "desc": "Complete the game using only the M16.",
+    "icon": "assets/achievements/15_use_only_m16_on.jpg",
+    "iconLocked": "assets/achievements/15_use_only_m16_off.jpg"
+  },
+  {
+    "id": 16,
+    "code": "USE_EVERY_WEAPON",
+    "title": "Army of One",
+    "desc": "Use every weapon in the game.",
+    "icon": "assets/achievements/16_use_every_weapon_on.jpg",
+    "iconLocked": "assets/achievements/16_use_every_weapon_off.jpg"
+  },
+  {
+    "id": 17,
+    "code": "COMPLETE_LEVEL_ON_LOW_HEALTH",
+    "title": "From my cold, dead hands",
+    "desc": "Complete a level with less than 10 health.",
+    "icon": "assets/achievements/17_complete_level_on_low_health_on.jpg",
+    "iconLocked": "assets/achievements/17_complete_level_on_low_health_off.jpg"
+  },
+  {
+    "id": 18,
+    "code": "FIGHT_AN_OSTRICH",
+    "title": "NOPE! Chuck Testa.",
+    "desc": "Fight an ostrich.",
+    "icon": "assets/achievements/18_fight_an_ostrich_on.jpg",
+    "iconLocked": "assets/achievements/18_fight_an_ostrich_off.jpg"
+  },
+  {
+    "id": 19,
+    "code": "WATCH_ALL_CREDITS",
+    "title": "You want our autograph too?",
+    "desc": "Watch all the credits.",
+    "icon": "assets/achievements/19_watch_all_credits_on.jpg",
+    "iconLocked": "assets/achievements/19_watch_all_credits_off.jpg"
+  },
+  {
+    "id": 20,
+    "code": "PLAY_ON_NON_WINDOWS_PLATFORM",
+    "title": "Ballmer Baller",
+    "desc": "Play the Mac or Linux version of the game.",
+    "icon": "assets/achievements/20_play_on_non_windows_platform_on.jpg",
+    "iconLocked": "assets/achievements/20_play_on_non_windows_platform_off.jpg"
+  },
+  {
+    "id": 21,
+    "code": "FIREBOMB_THE_BAND",
+    "title": "The Hell's Fargo Wagon",
+    "desc": "Firebomb the band.",
+    "icon": "assets/achievements/21_firebomb_the_band_on.jpg",
+    "iconLocked": "assets/achievements/21_firebomb_the_band_off.jpg"
+  },
+  {
+    "id": 22,
+    "code": "ROCKET_TO_THE_FACE",
+    "title": "Took a banger in the mouth",
+    "desc": "Take a rocket to the face.",
+    "icon": "assets/achievements/22_rocket_to_the_face_on.jpg",
+    "iconLocked": "assets/achievements/22_rocket_to_the_face_off.jpg"
+  },
+  {
+    "id": 23,
+    "code": "KILL_A_NAKED_PERSON",
+    "title": "Never nude-ist",
+    "desc": "Kill a naked person.",
+    "icon": "assets/achievements/23_kill_a_naked_person_on.jpg",
+    "iconLocked": "assets/achievements/23_kill_a_naked_person_off.jpg"
+  },
+  {
+    "id": 24,
+    "code": "ENABLE_CHEATS",
+    "title": "Sissy",
+    "desc": "Enable cheats.",
+    "icon": "assets/achievements/24_enable_cheats_on.jpg",
+    "iconLocked": "assets/achievements/24_enable_cheats_off.jpg"
+  },
+  {
+    "id": 25,
+    "code": "COMMIT_SUICIDE",
+    "title": "I'm afraid I just blue myself!",
+    "desc": "Commit suicide.",
+    "icon": "assets/achievements/25_commit_suicide_on.jpg",
+    "iconLocked": "assets/achievements/25_commit_suicide_off.jpg"
+  },
+  {
+    "id": 26,
+    "code": "TOUCH_SOMEONE_WHILE_BURNING",
+    "title": "Bad touch!",
+    "desc": "Touch someone while burning.",
+    "icon": "assets/achievements/26_touch_someone_while_burning_on.jpg",
+    "iconLocked": "assets/achievements/26_touch_someone_while_burning_off.jpg"
+  }
+]
