@@ -1,4 +1,11 @@
 const statusEl = document.getElementById("wasm-status");
+if (location.search.includes("debug=1")) {
+  const dbg = document.getElementById("postal-logs");
+  if (dbg) {
+    dbg.hidden = false;
+    dbg.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99;max-width:90vw;max-height:45vh;overflow:auto;background:rgba(0,0,0,0.85);color:#7CFC00;font:12px/1.35 monospace;padding:8px;pointer-events:none;margin:0;white-space:pre-wrap;";
+  }
+}
 const titleEl = document.querySelector("title");
 if (titleEl && typeof MutationObserver !== "undefined") {
   new MutationObserver(() => {
