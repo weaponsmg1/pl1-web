@@ -797,7 +797,7 @@ async function loadEngineScript() {
   }
   await new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = "wasm-dist/postal.js?v=11";
+    script.src = "wasm-dist/postal.js?v=12";
     script.async = true;
     script.onload = () => resolve();
     script.onerror = () => reject(new Error("Failed to load wasm-dist/postal.js"));
@@ -827,7 +827,7 @@ async function launchGame() {
 
     const mod = await createModule({
       canvas,
-      locateFile: (path) => "wasm-dist/" + path + "?v=11",
+      locateFile: (path) => "wasm-dist/" + path + "?v=12",
       print: (txt) => console.log("[POSTAL]", txt),
       printErr: (txt) => console.warn("[POSTAL]", txt)
     });
